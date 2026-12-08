@@ -1,0 +1,14 @@
+{
+  "name": "yathar-eain-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yathar Eain online grocery product listing with a simple product CMS",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

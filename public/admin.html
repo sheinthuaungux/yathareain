@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dashboard — Yathar Eain</title>
+  <link rel="icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login-screen">
+    <div class="panel login-panel">
+      <img class="login-logo" src="/images/logo.png" alt="Yathar Eain logo">
+      <h1>Admin dashboard</h1>
+      <p class="login-sub">Sign in to manage your products.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-block" type="submit">Log in</button>
+        <p id="login-message" class="message" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="admin-view" class="dashboard" hidden>
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="sidebar-brand" href="#overview">
+        <img src="/images/logo.png" alt="">
+        <span><strong>ရသာအိမ်</strong><span>ADMIN DASHBOARD</span></span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Menu</span>
+        <a class="nav-link" href="#overview" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a class="nav-link" href="#products" data-view="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          Products
+          <span class="nav-count" id="nav-product-count">0</span>
+        </a>
+        <a class="nav-link" href="#categories" data-view="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+          Categories
+          <span class="nav-count" id="nav-categories-count">0</span>
+        </a>
+        <a class="nav-link" href="#brands" data-view="brands">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>
+          Brands
+          <span class="nav-count" id="nav-brands-count">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-link" href="/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          View store
+        </a>
+        <button id="logout" class="nav-link" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          Log out
+        </button>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="page-title">Overview</h1>
+          <p id="page-subtitle"></p>
+        </div>
+        <span class="spacer"></span>
+        <button id="new-product-btn" class="btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add product
+        </button>
+      </header>
+
+      <main class="content">
+        <!-- Overview -->
+        <section data-page="overview">
+          <div class="stats">
+            <div class="stat-card">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+              </span>
+              <span class="stat-label">Total products</span>
+              <span class="stat-value" id="stat-total">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+              </span>
+              <span class="stat-label">In stock</span>
+              <span class="stat-value" id="stat-in">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon is-rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              </span>
+              <span class="stat-label">Out of stock</span>
+              <span class="stat-value" id="stat-out">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+              </span>
+              <span class="stat-label">Categories</span>
+              <span class="stat-value" id="stat-categories">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>
+              </span>
+              <span class="stat-label">Brands</span>
+              <span class="stat-value" id="stat-brands">0</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Recently updated</h2>
+                <a class="link" href="#products">View all</a>
+              </div>
+              <ul id="recent-list" class="simple-list"></ul>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Products by category</h2>
+                <a class="link" href="#categories">Manage</a>
+              </div>
+              <ul id="category-breakdown" class="bar-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products -->
+        <section data-page="products" hidden>
+          <div class="panel table-panel">
+            <div class="table-toolbar">
+              <input id="product-search" class="control" type="search" placeholder="Search products…" aria-label="Search products">
+              <select id="filter-brand" class="control" aria-label="Filter by brand"></select>
+              <select id="filter-category" class="control" aria-label="Filter by category"></select>
+              <select id="filter-stock" class="control" aria-label="Filter by stock">
+                <option value="all">All stock</option>
+                <option value="in">In stock</option>
+                <option value="out">Out of stock</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th class="num">Price</th>
+                    <th>Stock</th>
+                    <th class="actions-col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="product-rows"></tbody>
+              </table>
+            </div>
+            <p id="product-empty" class="table-empty" hidden>No products match your filters.</p>
+          </div>
+        </section>
+
+        <!-- Categories -->
+        <section data-page="categories" hidden>
+          <div class="grid-categories">
+            <div class="panel">
+              <h2>New category</h2>
+              <form id="categories-form" class="inline-form">
+                <input id="categories-name" type="text" maxlength="60" placeholder="e.g. Drinks" aria-label="New category name" required>
+                <button class="btn" type="submit">Add</button>
+              </form>
+              <p class="hint">Deleting a category keeps its products in the store as uncategorized.</p>
+            </div>
+            <div class="panel table-panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th class="num">Products</th>
+                      <th class="actions-col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="categories-rows"></tbody>
+                </table>
+              </div>
+              <p id="categories-empty" class="table-empty" hidden>No categories yet. Add your first one.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brands -->
+        <section data-page="brands" hidden>
+          <div class="grid-categories">
+            <div class="panel">
+              <h2>New brand</h2>
+              <form id="brands-form" class="inline-form">
+                <input id="brands-name" type="text" maxlength="60" placeholder="e.g. မတုတ်မ" aria-label="New brand name" required>
+                <button class="btn" type="submit">Add</button>
+              </form>
+              <p class="hint">The brand is shown above the product name in the store. Deleting a brand keeps its products, just without a brand.</p>
+            </div>
+            <div class="panel table-panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Brand</th>
+                      <th class="num">Products</th>
+                      <th class="actions-col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="brands-rows"></tbody>
+                </table>
+              </div>
+              <p id="brands-empty" class="table-empty" hidden>No brands yet. Add your first one.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / edit product drawer -->
+  <dialog id="product-dialog" class="drawer" aria-labelledby="form-title">
+    <form id="product-form" novalidate>
+      <header class="drawer-head">
+        <h2 id="form-title">Add product</h2>
+        <button id="close-dialog" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="drawer-body">
+        <div class="field">
+          <label>Product image</label>
+          <div class="image-field">
+            <img id="image-preview" class="image-preview" src="/images/placeholders/no-image.svg" alt="Image preview">
+            <div>
+              <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Product image">
+              <p class="hint">PNG with a transparent background looks best. Large images are resized automatically.</p>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="brand">Brand</label>
+          <select id="brand" name="brand"></select>
+        </div>
+        <div class="field">
+          <label for="name">Product name *</label>
+          <input id="name" name="name" type="text" maxlength="160" required placeholder="e.g. ပုစွန်ငပိထောင်း">
+          <span class="hint">Without the brand — it is added automatically.</span>
+        </div>
+        <div class="field">
+          <label for="variant">Variant / weight</label>
+          <input id="variant" name="variant" type="text" maxlength="160" placeholder="e.g. (ချဉ်စပ်) 10 ကျပ်သား">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="price">Price (฿ THB)</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" placeholder="e.g. 45">
+          </div>
+        </div>
+        <label class="checkbox">
+          <input id="inStock" name="inStock" type="checkbox" checked>
+          In stock
+        </label>
+      </div>
+
+      <footer class="drawer-foot">
+        <p id="form-message" class="message" role="status"></p>
+        <button id="cancel-btn" class="btn btn-outline" type="button">Cancel</button>
+        <button id="save-btn" class="btn btn-green" type="submit">Add product</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

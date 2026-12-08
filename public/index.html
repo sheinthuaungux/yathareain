@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ရသာအိမ် Yathar Eain — Online Grocery</title>
+  <link rel="icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" alt="Yathar Eain logo">
+        <span class="brand-name">ရသာအိမ်
+          <span class="brand-tagline">YATHAR EAIN · ONLINE GROCERY</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner" aria-label="Yathar Eain">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/images/hero-banner-mobile.jpg" width="1024" height="388">
+        <img src="/images/hero-banner.jpg" alt="ရသာအိမ် Yathar Eain — Burmese Grocery Store, from our land to your home" width="1024" height="282">
+      </picture>
+    </section>
+
+    <div class="container">
+      <section class="hero">
+        <h1>Our Products</h1>
+        <p>Myanmar pickled tea leaf, fried snacks, noodles and more.</p>
+      </section>
+
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Search products…" aria-label="Search products">
+        <div id="category-chips" class="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <section id="product-grid" class="product-grid" aria-live="polite">
+        <p class="empty-state">Loading products…</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> ရသာအိမ် Yathar Eain
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+</html>
