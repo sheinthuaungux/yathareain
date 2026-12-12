@@ -135,7 +135,7 @@ select {
   padding-block: 24px 4px;
 }
 
-.hero h1 {
+.hero h2 {
   margin: 0;
   color: var(--text);
   font-weight: 600;
