@@ -13,11 +13,9 @@ function formatPrice(price) {
   return `฿${Number(price).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 }
 
-async function fetchCatalog() {
-  const responses = await Promise.all(['products', 'categories', 'brands'].map((key) => fetch(`/api/${key}`)));
-  if (responses.some((res) => !res.ok)) throw new Error('Could not load products');
-  const [{ products }, { categories }, { brands }] = await Promise.all(responses.map((res) => res.json()));
-  return { products, categories, brands };
+function getCatalog() {
+  if (typeof CATALOG === 'undefined') throw new Error('Catalog not loaded');
+  return CATALOG;
 }
 
 function nameOf(items, id) {

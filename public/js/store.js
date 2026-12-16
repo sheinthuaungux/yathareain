@@ -8,6 +8,7 @@ const search = document.getElementById('search');
 document.getElementById('year').textContent = new Date().getFullYear();
 
 function renderChips() {
+  if (!chips) return;
   const options = [{ id: ALL, name: 'All' }, ...state.categories];
   chips.innerHTML = options
     .map((c) => `<button type="button" class="chip" data-category="${escapeHtml(c.id)}" aria-pressed="${c.id === state.category}">${escapeHtml(c.name)}</button>`)
@@ -47,22 +48,27 @@ function renderProducts() {
     : '<p class="empty-state">No products found.</p>';
 }
 
-chips.addEventListener('click', (event) => {
-  const chip = event.target.closest('.chip');
-  if (!chip) return;
-  state.category = chip.dataset.category;
-  renderChips();
-  renderProducts();
-});
+if (chips) {
+  chips.addEventListener('click', (event) => {
+    const chip = event.target.closest('.chip');
+    if (!chip) return;
+    state.category = chip.dataset.category;
+    renderChips();
+    renderProducts();
+  });
+}
 
 search.addEventListener('input', () => {
   state.query = search.value;
   renderProducts();
 });
 
-async function loadProducts() {
+function loadProducts() {
   try {
-    Object.assign(state, await fetchCatalog());
+    const catalog = getCatalog();
+    state.products = catalog.products;
+    state.categories = catalog.categories;
+    state.brands = catalog.brands;
     renderChips();
     renderProducts();
   } catch (error) {
