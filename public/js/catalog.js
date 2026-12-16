@@ -174,10 +174,6 @@ const CATALOG = {
       "name": "Tree Food"
     },
     {
-      "id": "21ac9426-33e2-4681-87fc-968d91bc9f6a",
-      "name": "ဆွေမျိိုးမေ့"
-    },
-    {
       "id": "75afaa9f-691d-4e85-8538-13043e4006e0",
       "name": "နိုင်"
     },
@@ -1529,7 +1525,7 @@ const CATALOG = {
     },
     {
       "id": "e6958331-36b1-4e14-a628-15c6c53e49d4",
-      "brandId": "21ac9426-33e2-4681-87fc-968d91bc9f6a",
+      "brandId": "6809d46a-341b-410c-b664-8aa30ef60fc1",
       "name": "သရက်ကြွပ်ရှူးရှဲ",
       "variant": "(၅ထုပ်တွဲ)",
       "categoryId": "1760d938-a765-4aff-892c-0e914c0e8379",
@@ -1539,7 +1535,7 @@ const CATALOG = {
     },
     {
       "id": "681c6094-5152-459d-a5be-6148b3ccde6f",
-      "brandId": "21ac9426-33e2-4681-87fc-968d91bc9f6a",
+      "brandId": "6809d46a-341b-410c-b664-8aa30ef60fc1",
       "name": "ဇီးအစပ်",
       "variant": "(၅ထုပ်တွဲ) (အစေ့လွတ်)",
       "categoryId": "1760d938-a765-4aff-892c-0e914c0e8379",
@@ -1549,7 +1545,7 @@ const CATALOG = {
     },
     {
       "id": "90622a67-5982-4c04-a4ba-1cd20e8adf6b",
-      "brandId": "21ac9426-33e2-4681-87fc-968d91bc9f6a",
+      "brandId": "6809d46a-341b-410c-b664-8aa30ef60fc1",
       "name": "ကတွတ်ယို",
       "variant": "(၅ထုပ်တွဲ)",
       "categoryId": "1760d938-a765-4aff-892c-0e914c0e8379",
@@ -1559,7 +1555,7 @@ const CATALOG = {
     },
     {
       "id": "0204d13b-a6ff-4469-a029-23a693e90f48",
-      "brandId": "21ac9426-33e2-4681-87fc-968d91bc9f6a",
+      "brandId": "6809d46a-341b-410c-b664-8aa30ef60fc1",
       "name": "မရမ်းယို",
       "variant": "(၅ထုပ်တွဲ)",
       "categoryId": "1760d938-a765-4aff-892c-0e914c0e8379",
