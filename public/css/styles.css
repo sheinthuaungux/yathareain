@@ -120,14 +120,16 @@ select {
 .hero-banner img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1024 / 388;
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 
 @media (max-width: 720px) {
   .hero-banner img {
     aspect-ratio: 1024 / 388;
+    object-fit: cover;
   }
 }
 
